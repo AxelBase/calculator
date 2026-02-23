@@ -1,0 +1,95 @@
+/* app.css */
+
+:root {
+  /* Claret Violet Theme - Light Mode */
+  --primary-bg: #fdfafb; 
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(100, 28, 52, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(100, 28, 52, 0.08);
+  
+  --color-text-main: #2d1a1e;
+  --color-text-muted: #7d6a6e;
+  --color-accent: #641C34; /* Claret Violet */
+  --color-accent-hover: #822a48;
+  
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --blob-color-1: #f3e8eb;
+  --blob-color-2: #faefef;
+
+  --radius-lg: 24px;
+  --bs-body-bg: var(--primary-bg);
+}
+
+[data-bs-theme="dark"] {
+  /* Claret Violet Theme - Dark Mode */
+  --primary-bg: #120a0d; /* Deep Obsidian Claret */
+  --glass-bg: rgba(28, 15, 18, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  
+  --color-text-main: #f8f1f2;
+  --color-text-muted: #a69195;
+  --color-accent: #641C34;
+  --color-accent-hover: #912b4d;
+  
+  --input-bg: rgba(18, 10, 13, 0.5);
+  --blob-color-1: #2a1219;
+  --blob-color-2: #160d1b;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: var(--primary-bg);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+  padding-top: 100px;
+}
+
+/* Floating Animated Background */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(100px);
+  opacity: 0.6;
+  animation: floatBlob 22s infinite alternate ease-in-out;
+}
+body::before { background: var(--blob-color-1); top: -15%; left: -15%; }
+body::after { background: var(--blob-color-2); bottom: -15%; right: -15%; animation-delay: -11s; }
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* Glassmorphism Components */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 45px rgba(100, 28, 52, 0.12);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 10px; }
